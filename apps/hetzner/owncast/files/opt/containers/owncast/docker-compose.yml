@@ -42,7 +42,7 @@ services:
       - "--certificatesresolvers.mytlschallenge.acme.storage=/opt/traefik/acme.json"
     labels:
       # global redirect HTTPS
-      - "traefik.http.routers.http-catchall.rule=HostRegexp(`{any:.+}`)"
+      - "traefik.http.routers.http-catchall.rule=HostRegexp(`.+`)"
       - "traefik.http.routers.http-catchall.entrypoints=http"
       - "traefik.http.routers.http-catchall.middlewares=redirect-to-https@docker"
 
