@@ -1,0 +1,107 @@
+# OpenPeeps — Hetzner Cloud App stack.
+#
+# Lives at /opt/openpeeps/docker-compose.yml on the instance. Secrets and the
+# public domain are written to /opt/openpeeps/.env by
+# /opt/hcloud/openpeeps_setup.sh on first boot (see 001_onboot). Caddy fronts
+# the app for automatic HTTPS.
+#
+# Image source: OPENPEEPS_IMAGE defaults to the canonical code.openpeeps.org
+# registry (code.openpeeps.org/openpeeps/openpeeps), anonymously pullable via
+# the token flow. OPENPEEPS_VERSION pins a real release version.
+
+x-openpeeps-env: &openpeeps-env
+  ACTIVITY_PUB_DEFAULT_DOMAIN: ${OPENPEEPS_DOMAIN}
+  SERVER_HOST: ${OPENPEEPS_DOMAIN}
+  SERVER_PROTOCOL: ${OPENPEEPS_PROTOCOL:-https}
+  DATABASE_URL: postgresql://openpeeps:${POSTGRES_PASSWORD}@postgres:5432/openpeeps
+  REDIS_HOST: redis
+  JWT_SECRET: ${JWT_SECRET}
+  # Migrate the schema on boot so a fresh instance self-initializes.
+  RUN_DB_MIGRATE_ON_BOOT: "true"
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /opt/openpeeps/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+
+  app:
+    image: ${OPENPEEPS_IMAGE:-code.openpeeps.org/openpeeps/openpeeps}:${OPENPEEPS_VERSION:-2026-12-03-c1d77c6b}
+    restart: unless-stopped
+    environment:
+      <<: *openpeeps-env
+      PORT: "8080"
+    volumes:
+      - app-media:/apat/.media
+      - app-logs:/apat/.logs
+    expose:
+      - "8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  worker:
+    image: ${OPENPEEPS_IMAGE:-code.openpeeps.org/openpeeps/openpeeps}:${OPENPEEPS_VERSION:-2026-12-03-c1d77c6b}
+    restart: unless-stopped
+    # Entrypoint is /apat/docker/prod/start.sh; the CMD arg selects the role.
+    command: worker
+    environment:
+      <<: *openpeeps-env
+    volumes:
+      - app-media:/apat/.media
+      - app-logs:/apat/.logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: openpeeps
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: openpeeps
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U openpeeps -d openpeeps"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:alpine
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      # Reduce disk pressure; OS handles fsync (up to ~30s loss on crash).
+      - --appendfsync
+      - "no"
+      - --no-appendfsync-on-rewrite
+      - "yes"
+      - --notify-keyspace-events
+      - KEA
+    volumes:
+      - redis-data:/data
+
+volumes:
+  app-media:
+  app-logs:
+  caddy-data:
+  caddy-config:
+  db-data:
+  redis-data:

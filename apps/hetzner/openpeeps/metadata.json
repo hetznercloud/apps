@@ -1,0 +1,32 @@
+{
+  "description_de": "OpenPeeps ist eine selbst gehostete, föderierte Social-Networking-Plattform (ActivityPub). Du betreibst deine eigene Community mit Beiträgen, Antworten, Follows und Media auf deinem eigenen Server.",
+  "description_en": "OpenPeeps is a self-hosted, federated social networking platform (ActivityPub). Run your own community with posts, replies, follows and media on your own server.",
+  "documentation_url": "https://openpeeps.org/docs/",
+  "name": "OpenPeeps",
+  "os_id": 161547269,
+  "packages": [
+    {
+      "license": "MIT",
+      "name": "OpenPeeps"
+    },
+    {
+      "license": "GPLv3 (Apache-2.0)",
+      "name": "Docker"
+    },
+    {
+      "license": "PostgreSQL",
+      "name": "PostgreSQL"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "Redis"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "Caddy"
+    }
+  ],
+  "recommended_server_type": 23,
+  "version": "2026-12-03-c1d77c6b",
+  "maintainer": "Philipp Haussleiter <philipp@haussleiter.de>"
+}
