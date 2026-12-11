@@ -68,8 +68,9 @@ JWT_SECRET=$openpeeps_jwt_secret
 POSTGRES_PASSWORD=$openpeeps_postgres_pass
 # Canonical image registry (code.openpeeps.org), anonymously pullable.
 OPENPEEPS_IMAGE=code.openpeeps.org/openpeeps/openpeeps
-# Pin a real release version from the registry (never a moving tag).
-OPENPEEPS_VERSION=2026-12-03-c1d77c6b
+# Pin by DIGEST (immutable). The registry rotates/deletes tags, so a tag pin
+# would 404 once superseded. OpenPeeps release: 2026-12-10-2c2506c8
+OPENPEEPS_DIGEST=sha256:528483930671cbdaab065afb4b68121deed0754aeda82daf3dba15950f6d0e8e
 EOM
 chmod 600 "$ENV_FILE"
 

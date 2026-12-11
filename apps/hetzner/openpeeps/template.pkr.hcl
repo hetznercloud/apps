@@ -7,8 +7,9 @@ variable "app_name" {
 
 variable "app_version" {
   type    = string
-  # Real release version from the registry (never a moving tag like stable).
-  default = "2026-12-03-c1d77c6b"
+  # Human-readable release version (registry rotates tags; the image is pinned
+  # by digest in docker-compose.yml). Used for the snapshot label only.
+  default = "2026-12-10-2c2506c8"
 }
 
 variable "hcloud_image" {

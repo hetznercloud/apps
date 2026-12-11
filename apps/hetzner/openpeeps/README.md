@@ -98,10 +98,18 @@ OpenPeeps container registry, built by the Forgejo CI in
 token flow (verified).
 
 The registry carries the release tag scheme: `latest`, `staging`, `stable`, plus
-per-commit `<sha>` tags and dated release tags (`<date>-<sha>`).
+per-commit `<sha>` tags and dated release tags (`<date>-<sha>`). **But it rotates
+and deletes tags** — dated and SHA tags are GC'd on new releases — so a tag pin
+would eventually 404.
 
-The app pins to a **real release version** — currently `2026-12-03-c1d77c6b` —
-not a moving tag (`latest`/`stable`). Bump `OPENPEEPS_VERSION` in
+The app therefore pins the image by **digest**:
+
+```
+code.openpeeps.org/openpeeps/openpeeps@sha256:528483930671cbdaab065afb4b68121deed0754aeda82daf3dba15950f6d0e8e
+```
+
+That digest is OpenPeeps release **`2026-12-10-2c2506c8`** (current `stable`).
+A digest is immutable and survives tag rotation. Bump `OPENPEEPS_DIGEST` in
 `/opt/openpeeps/.env` on every release so updates map to a concrete version.
 
 The pinned image is a **multi-arch** manifest (linux/amd64 + linux/arm64), so

@@ -7,7 +7,7 @@
 #
 # Image source: OPENPEEPS_IMAGE defaults to the canonical code.openpeeps.org
 # registry (code.openpeeps.org/openpeeps/openpeeps), anonymously pullable via
-# the token flow. OPENPEEPS_VERSION pins a real release version.
+# the token flow. OPENPEEPS_DIGEST pins the image by digest (tags rotate).
 
 x-openpeeps-env: &openpeeps-env
   ACTIVITY_PUB_DEFAULT_DOMAIN: ${OPENPEEPS_DOMAIN}
@@ -34,7 +34,7 @@ services:
       - app
 
   app:
-    image: ${OPENPEEPS_IMAGE:-code.openpeeps.org/openpeeps/openpeeps}:${OPENPEEPS_VERSION:-2026-12-03-c1d77c6b}
+    image: ${OPENPEEPS_IMAGE:-code.openpeeps.org/openpeeps/openpeeps}@${OPENPEEPS_DIGEST:-sha256:528483930671cbdaab065afb4b68121deed0754aeda82daf3dba15950f6d0e8e}
     restart: unless-stopped
     environment:
       <<: *openpeeps-env
@@ -51,7 +51,7 @@ services:
         condition: service_started
 
   worker:
-    image: ${OPENPEEPS_IMAGE:-code.openpeeps.org/openpeeps/openpeeps}:${OPENPEEPS_VERSION:-2026-12-03-c1d77c6b}
+    image: ${OPENPEEPS_IMAGE:-code.openpeeps.org/openpeeps/openpeeps}@${OPENPEEPS_DIGEST:-sha256:528483930671cbdaab065afb4b68121deed0754aeda82daf3dba15950f6d0e8e}
     restart: unless-stopped
     # Entrypoint is /apat/docker/prod/start.sh; the CMD arg selects the role.
     command: worker

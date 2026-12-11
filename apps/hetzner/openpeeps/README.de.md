@@ -105,11 +105,19 @@ OpenPeeps-Container-Registry, gebaut vom Forgejo-CI in
 pullbar (verifiziert).
 
 Die Registry führt das Release-Tag-Schema: `latest`, `staging`, `stable` sowie
-`<sha>`-Tags pro Commit und datierte Release-Tags (`<datum>-<sha>`).
+`<sha>`-Tags pro Commit und datierte Release-Tags (`<datum>-<sha>`). **Sie
+rotiert und löscht aber Tags** — datierte und SHA-Tags werden bei neuen Releases
+GC't — ein Tag-Pin würde also irgendwann 40en.
 
-Die App pinnt auf eine **echte Release-Version** — aktuell
-`2026-12-03-c1d77c6b` — nicht auf einen moving Tag (`latest`/`stable`).
-`OPENPEEPS_VERSION` in `/opt/openpeeps/.env` bei jedem Release hochsetzen, damit
+Die App pinnt das Image deshalb per **Digest**:
+
+```
+code.openpeeps.org/openpeeps/openpeeps@sha256:528483930671cbdaab065afb4b68121deed0754aeda82daf3dba15950f6d0e8e
+```
+
+Dieser Digest entspricht OpenPeeps-Release **`2026-12-10-2c2506c8`** (aktuelles
+`stable`). Ein Digest ist immutabel und übersteht die Tag-Rotation.
+`OPENPEEPS_DIGEST` in `/opt/openpeeps/.env` bei jedem Release hochsetzen, damit
 Updates einer konkreten Version zugeordnet werden.
 
 Das gepinnte Image ist ein **Multi-Arch**-Manifest (linux/amd64 + linux/arm64),
