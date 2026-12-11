@@ -1,0 +1,22 @@
+#!/bin/bash
+#
+# cloud-init per-instance script — runs once on the first boot of a deployed
+# server (before any login). Generates the dynamic secrets, stores them for
+# root, and defers the interactive configuration to first login via .bashrc.
+
+# Generate dynamic secrets.
+openpeeps_jwt_secret=$(openssl rand -hex 32)
+openpeeps_postgres_pass=$(openssl rand -hex 24)
+
+# Save the secrets (readable by root only).
+cat > /root/.hcloud_password <<EOM
+openpeeps_jwt_secret="${openpeeps_jwt_secret}"
+openpeeps_postgres_pass="${openpeeps_postgres_pass}"
+EOM
+chmod 600 /root/.hcloud_password
+
+# Don't start OpenPeeps until first login, so the operator can pick a domain.
+cat >> /root/.bashrc <<EOM
+chmod +x /opt/hcloud/openpeeps_setup.sh
+/opt/hcloud/openpeeps_setup.sh
+EOM

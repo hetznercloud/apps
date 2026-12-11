@@ -1,0 +1,7 @@
+# Default Caddyfile — standalone HTTP-only fallback.
+# /opt/hcloud/openpeeps_setup.sh rewrites this with a site domain (and thus
+# automatic Let's Encrypt HTTPS) when the operator provides one.
+
+:80 {
+	reverse_proxy app:8080
+}

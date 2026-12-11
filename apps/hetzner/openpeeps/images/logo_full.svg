@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="50" height="50" version="1.1" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- OpenPeeps full-color logo -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#5eead4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g fill="#f8fafc">
+    <circle cx="176" cy="184" r="52"/>
+    <circle cx="336" cy="184" r="52"/>
+    <path d="M88 392c0-52 40-88 88-88s88 36 88 88v16H88z"/>
+    <path d="M248 392c0-52 40-88 88-88s88 36 88 88v16H248z"/>
+  </g>
+  <circle cx="256" cy="268" r="30" fill="url(#accent)"/>
+  <path d="M256 238c16 0 30 14 30 30s-14 30-30 30" fill="none" stroke="#134e4a" stroke-width="12" stroke-linecap="round"/>
+</svg>

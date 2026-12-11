@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="50" height="50" version="1.1" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- OpenPeeps flat (monochrome) logo -->
+  <g fill="currentColor">
+    <circle cx="176" cy="184" r="52"/>
+    <circle cx="336" cy="184" r="52"/>
+    <path d="M88 392c0-52 40-88 88-88s88 36 88 88v16H88z"/>
+    <path d="M248 392c0-52 40-88 88-88s88 36 88 88v16H248z"/>
+  </g>
+</svg>
